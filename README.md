@@ -5,6 +5,8 @@ The Mac app speaks Quick Share, which is already built into the phone, so **the 
 
 Both devices must be on the same Wi-Fi.
 
+<img src="docs/screenshot.png" width="420" alt="The DropBridge window, with a phone asking to send a photo and buttons to accept or decline">
+
 ## Use it
 
 **Phone to Mac:** open a photo or file on the phone, tap Share › Quick Share, pick your Mac, then click Accept on the Mac.
@@ -47,3 +49,7 @@ and `Sources/FakePhone` a stand-in phone for testing. There are no third-party p
 
 Protocol notes and message definitions: [NearDrop](https://github.com/grishka/NearDrop) (public domain) and Google's
 published Nearby/UKEY2 sources. Not affiliated with Google or Apple.
+
+## License
+
+[MIT](LICENSE)
