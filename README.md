@@ -7,6 +7,14 @@ Both devices must be on the same Wi-Fi.
 
 <img src="docs/screenshot.png" width="420" alt="The DropBridge window, with a phone asking to send a photo and buttons to accept or decline">
 
+## Get it
+
+Download `DropBridge.zip` from the [latest release](https://github.com/codexharoon/DropBridge/releases/latest), unzip it
+and move DropBridge to your Applications folder. It needs macOS 14 or later, on Apple silicon or Intel.
+
+macOS blocks it the first time, because it isn't registered with Apple's paid developer program. Try to open it once,
+then go to System Settings › Privacy & Security and click Open Anyway. Or build it yourself with the steps below.
+
 ## Use it
 
 **Phone to Mac:** open a photo or file on the phone, tap Share › Quick Share, pick your Mac, then click Accept on the Mac.
@@ -42,6 +50,7 @@ Needs macOS 14 or later and Xcode.
     git clone https://github.com/codexharoon/DropBridge.git
     cd DropBridge
     ./build-app.sh     # makes DropBridge.app in this folder
+    ./build-app.sh --download     # also makes DropBridge.zip to share
     ./run-tests.sh     # runs every test side by side
 
 `Sources/QuickShareKit` is the protocol, `Sources/DropBridge` the app, `ShareExtension` the Share menu item,
