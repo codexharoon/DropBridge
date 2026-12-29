@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>com.haroon.dropbridge</string>
+	<key>CFBundleName</key><string>DropBridge</string>
+	<key>CFBundleDisplayName</key><string>DropBridge</string>
+	<key>CFBundleExecutable</key><string>DropBridge</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.0</string>
+	<key>CFBundleVersion</key><string>1</string>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>LSMinimumSystemVersion</key><string>14.0</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+	<key>NSPrincipalClass</key><string>NSApplication</string>
+	<key>NSLocalNetworkUsageDescription</key><string>DropBridge finds your phone on this Wi-Fi network and sends files straight to it.</string>
+	<key>NSBonjourServices</key><array><string>_FC9F5ED42C8A._tcp</string></array>
+	<key>NSDownloadsFolderUsageDescription</key><string>Files from your phone are saved here, and files that arrive by AirDrop can be passed on to it.</string>
+	<key>CFBundleDocumentTypes</key>
+	<array><dict>
+		<key>CFBundleTypeName</key><string>File to send</string>
+		<key>CFBundleTypeRole</key><string>Viewer</string>
+		<key>LSHandlerRank</key><string>None</string>
+		<key>LSItemContentTypes</key><array><string>public.data</string><string>public.folder</string><string>com.apple.package</string></array>
+	</dict></array>
+	<key>NSUserNotificationAlertStyle</key><string>alert</string>
+	<key>NSServices</key>
+	<array><dict>
+		<key>NSMessage</key><string>sendFiles</string>
+		<key>NSPortName</key><string>DropBridge</string>
+		<key>NSMenuItem</key><dict><key>default</key><string>Send to Phone with DropBridge</string></dict>
+		<key>NSSendFileTypes</key><array><string>public.item</string></array>
+		<key>NSRequiredContext</key><dict/>
+	</dict></array>
+</dict>
+</plist>
