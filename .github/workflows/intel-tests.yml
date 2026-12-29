@@ -1,0 +1,21 @@
+# Runs every test on an Intel Mac whenever main changes, or from the Actions tab.
+name: Intel tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show the Mac
+        run: uname -m && sw_vers && swift --version
+      - name: Run every test
+        run: ./run-tests.sh
