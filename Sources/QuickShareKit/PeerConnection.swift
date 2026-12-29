@@ -16,6 +16,7 @@ enum SharingType: Int {
 struct PayloadChunk {
     let id: Int64
     let isFile: Bool
+    let fileName: String?
     let totalSize: Int64
     let offset: Int64
     let isLast: Bool
@@ -189,7 +190,7 @@ public class PeerConnection {
             return
         }
         guard let chunk = try transfer.message(3) else { return }
-        let part = PayloadChunk(id: id, isFile: header.int(2) == 2, totalSize: header.int64(3) ?? 0,
+        let part = PayloadChunk(id: id, isFile: header.int(2) == 2, fileName: header.string(5), totalSize: header.int64(3) ?? 0,
                                 offset: chunk.int64(2) ?? 0, isLast: (chunk.int(1) ?? 0) & 1 == 1,
                                 body: chunk.bytes(3) ?? Data())
         if part.isFile { return try received(file: part) }
@@ -232,7 +233,8 @@ public class PeerConnection {
         send(raw: try channel.seal(Self.offline(type, body)), then: then)
     }
 
-    func sendChunk(id: Int64, isFile: Bool, total: Int64, offset: Int64, body: Data?, last: Bool,
+    /// `fileName` goes on every chunk of a file: Windows takes the name from here, not from the introduction.
+    func sendChunk(id: Int64, isFile: Bool, fileName: String? = nil, total: Int64, offset: Int64, body: Data?, last: Bool,
                    then: (() -> Void)? = nil) throws {
         try sendOffline(.payloadTransfer, {
             $0.message(4) {
@@ -242,6 +244,7 @@ public class PeerConnection {
                     $0.int(2, isFile ? 2 : 1)
                     $0.int(3, total)
                     $0.bool(4, false)
+                    if let fileName { $0.string(5, fileName) }
                 }
                 $0.message(3) {
                     $0.int(1, last ? 1 : 0)

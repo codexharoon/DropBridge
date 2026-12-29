@@ -246,7 +246,8 @@ public final class OutgoingTransfer: PeerConnection {
 
     private func enqueue(_ file: OutgoingFile, offset: Int64, body: Data?) throws {
         chunksInFlight += 1
-        try sendChunk(id: file.id, isFile: true, total: file.size, offset: offset, body: body, last: body == nil) { [weak self] in
+        try sendChunk(id: file.id, isFile: true, fileName: file.name, total: file.size, offset: offset, body: body,
+                      last: body == nil) { [weak self] in
             guard let self else { return }
             self.chunksInFlight -= 1
             self.sentBytes += Int64(body?.count ?? 0)

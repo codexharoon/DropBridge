@@ -174,6 +174,47 @@ final class TransferTests: XCTestCase {
         XCTAssertNotNil(xattr.quarantineProperties)
     }
 
+    /// Quick Share on Windows names a file after its number unless every piece of it carries the name.
+    /// It also refuses the whole transfer if a name contains : / or \\.
+    func testEveryPieceOfAFileCarriesItsName() throws {
+        final class WindowsPC: IncomingTransfer {
+            var names: [Int64: Set<String?>] = [:]
+            override func received(file chunk: PayloadChunk) throws {
+                names[chunk.id, default: []].insert(chunk.fileName)
+                try super.received(file: chunk)
+            }
+        }
+        let urls = try [makeFile("Report.pdf", bytes: 1_300_000), makeFile("empty.txt", bytes: 0), makeFile("Ünïcode 写真 🎉.jpg", bytes: 10),
+                        makeFile("What? 10:30 a\\b.txt", bytes: 10)]
+        let ready = expectation(description: "ready"), inDone = expectation(description: "in"), outDone = expectation(description: "out")
+        let listener = try NWListener(using: .tcp)
+        var pc: WindowsPC?
+        listener.stateUpdateHandler = { if case .ready = $0 { ready.fulfill() } }
+        listener.newConnectionHandler = { [inbox] connection in
+            pc = WindowsPC(connection: connection, saveFolder: inbox!)
+            pc?.onPhase = { transfer, phase in
+                switch phase {
+                case .offered: transfer.respond(accept: true)
+                case .finished, .failed: inDone.fulfill()
+                default: break
+                }
+            }
+            pc?.open()
+        }
+        listener.start(queue: .main)
+        wait(for: [ready], timeout: 15)
+        let outgoing = OutgoingTransfer(to: .hostPort(host: "127.0.0.1", port: listener.port!), senderName: "Mac",
+                                        endpointID: "TEST", items: urls.map(SendItem.file)) { phase in
+            switch phase { case .finished, .failed: outDone.fulfill(); default: break }
+        }
+        outgoing.start()
+        wait(for: [inDone, outDone], timeout: 30)
+        listener.cancel()
+        let sent = try XCTUnwrap(pc).names.values
+        XCTAssertTrue(sent.allSatisfy { $0.count == 1 }, "a file changed its name partway: \(sent)")
+        XCTAssertEqual(Set(sent.flatMap { $0 }), ["Report.pdf", "empty.txt", "Ünïcode 写真 🎉.jpg", "What_ 10_30 a_b.txt"])
+    }
+
     func testTextAndLink() throws {
         let link = URL(string: "https://example.com/a?b=1")!
         let outcome = try run([.text("Salaam 👋\nline two"), .link(link), .link(URL(string: "file:///etc/passwd")!)])

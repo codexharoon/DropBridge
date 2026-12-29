@@ -24,7 +24,7 @@ public struct ReceivedContent: Equatable, Sendable {
 }
 
 /// Phone → Mac. This side is the "server" of the Quick Share protocol.
-public final class IncomingTransfer: PeerConnection {
+public class IncomingTransfer: PeerConnection {
     public enum Phase: Equatable, Sendable {
         case connecting
         case offered(TransferOffer)
